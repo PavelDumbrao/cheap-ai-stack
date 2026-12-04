@@ -1,0 +1,25 @@
+{
+  "_comment": "Цепочки «основной → запасной» для scripts/llm.py. Убери сервисы, для которых нет ключа, и подставь свои модели. Точные имена моделей смотри в GET /v1/models своего ключа.",
+  "providers": {
+    "uno": {"base": "https://api.unorouter.com/v1", "env": "UNOROUTER_API_KEY"},
+    "lingsuan": {"base": "https://lingsuan.top/v1", "env": "LINGSUAN_API_KEY"},
+    "yiciyuang": {"base": "https://api.yiciyuang.com/v1", "env": "YICIYUANG_API_KEY"},
+    "xtoken": {"base": "https://api.xtokenmirror.com/v1", "env": "XTOKEN_API_KEY"},
+    "plusvibe": {
+      "base": "https://plusvibeapi.ru/v1",
+      "env": "PLUSVIBE_API_KEY",
+      "extra_body": {"max_price": {"input": 15, "output": 60}}
+    }
+  },
+  "roles": {
+    "free": [["plusvibe", "glm-5.3-flash:free"], ["plusvibe", "deepseek-v4-flash-0731:free"], ["uno", "glm-5.3-flash"]],
+    "fast": [["uno", "deepseek-v4-flash"], ["uno", "glm-5.3-flash"], ["plusvibe", "glm-5.3-flash:free"]],
+    "default": [["uno", "glm-5.3"], ["uno", "grok-4.7"], ["plusvibe", "minimax/minimax-m3.1-flash:cxb"]],
+    "research": [["uno", "grok-4.7"], ["uno", "glm-5.3"]],
+    "claude-fast": [["uno", "claude-haiku-5-5"], ["lingsuan", "claude-haiku-5-5"], ["xtoken", "claude-haiku-5-5"]],
+    "claude": [["uno", "claude-sonnet-5-5"], ["lingsuan", "claude-sonnet-5-5"], ["yiciyuang", "claude-opus-5-5"]],
+    "smart": [["uno", "claude-opus-5.5"], ["yiciyuang", "claude-opus-5-5"], ["lingsuan", "claude-opus-5-5"]],
+    "gpt": [["uno", "gpt-6.2-sol"], ["xtoken", "gpt-6.1-sol"], ["plusvibe", "gpt-6-luna:purple"]],
+    "vision": [["uno", "gemini-4-neon"], ["uno", "gemini-4-argon"], ["uno", "kimi-k3.1-pro"]]
+  }
+}
