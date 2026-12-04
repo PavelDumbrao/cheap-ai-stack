@@ -21,9 +21,9 @@
 | Текстовые модели (GPT, Claude, Gemini, GLM, DeepSeek, Grok, Kimi) | UnoRouter | Lingsuan, Yiciyuang, XTOKEN, PlusVibe |
 | Бесплатные текстовые модели | PlusVibe (30 млн токенов в день), UnoRouter `:free` | — |
 | Оплата рублями, картой или через СБП | PlusVibe | — |
-| Картинки | Kie.ai, UnoRouter, Yiciyuang | Grsai, SCAPI, PoloAPI, APIYI, PlusVibe |
+| Картинки | Kie.ai, UnoRouter, Yiciyuang | Grsai, SCAPI, PoloAPI, PlusVibe |
 | Видео: говорящий человек по фото | Yiciyuang, SCAPI, Boyesir | Grsai, Kie.ai, PlusVibe |
-| Видео: сцены и перебивки (Seedance, Wan, Kling, Veo, Omni, Grok) | Kie.ai, SCAPI, Yiciyuang, IOOAI | PoloAPI, Grsai, Boyesir, seed2.io, APIYI, DMXAPI, PlusVibe |
+| Видео: сцены и перебивки (Seedance, Wan, Kling, Veo, Omni, Grok) | Kie.ai, SCAPI, Yiciyuang, IOOAI | PoloAPI, Grsai, Boyesir, DMXAPI, PlusVibe |
 | Замена губ под готовый голос | SCAPI | Kie.ai (InfiniteTalk, Kling AI Avatar) |
 | Озвучка и клон голоса | Kie.ai (ElevenLabs из библиотеки), Vibi (свой клон голоса) | официальный ElevenLabs |
 | Музыка | Kie.ai (Suno) | — |
@@ -34,7 +34,7 @@
 
 Порядок запасных вариантов: [skills/cheap-ai-stack/SKILL.md](skills/cheap-ai-stack/SKILL.md). Что есть у каждого сервиса и сколько стоит, шпаргалка «где дешевле всего»: [references/prices.md](skills/cheap-ai-stack/references/prices.md). Карточки сервисов (адрес, авторизация, особенности): [references/services.md](skills/cheap-ai-stack/references/services.md).
 
-Живые цены сразу у семи сервисов, без ключей:
+Живые цены сразу у шести сервисов, без ключей:
 
 ```bash
 python3 scripts/prices.py claude-sonnet-5-5
@@ -50,16 +50,14 @@ python3 scripts/prices.py seedance
 | XTOKEN | дешёвый Claude Fable и Haiku, GPT, Gemini | $ | [ссылка](https://www.xtokenmirror.com/register?aff=ZG5QGBUS7EBB) |
 | Lingsuan | Claude и GPT с родным протоколом, картинки GPT Image | ¥ (кредиты) | [ссылка](https://lingsuan.top/register?aff=3A6YJFN6WK6M) |
 | PlusVibe | оплата рублями, бесплатные модели, картинки, видео, распознавание речи | ₽ | [ссылка](https://plusvibeapi.ru/?ref=68E5PL9X) |
-| APIYI | запасной шлюз: Claude, GPT, картинки, Seedance 2.0 | $ | `https://api.apiyi.com` |
-| PoloAPI | Veo 3.1, Grok Video, Omni Flash, картинки, текст | ¥ | `https://poloai.top` |
+| PoloAPI | Veo 3.1, Grok Video, Omni Flash, картинки, текст | ¥ | [ссылка](https://poloai.top/sign-up?aff=vdMC) |
 | IOOAI | дешёвый Seedance 2.5 и Wan 3.0 | ¥ | [ссылка](https://console.iooai.cn/register?aff=7rGC) |
 | Kie.ai | самый большой каталог медиа: видео, губы, картинки, ElevenLabs, Suno | $ | `https://kie.ai` |
 | Grsai | Wan 3.0, Agnes Video, GPT Image, Nano Banana | ¥ | `https://grsai.ai` |
-| SCAPI (вход 2: Wuyinkeji) | губы под свой голос, говорящий человек по фото, Omni, Kling, Seedance | ¥ | `https://api.scapi.net` |
+| SCAPI (вход 2: Wuyinkeji) | губы под свой голос, говорящий человек по фото, Omni, Kling, Seedance | ¥ | [ссылка](https://api.scapi.net/user/register?cps=FnxNbOaE) |
 | Boyesir | длинное видео до 30 с: Wan 3.0, Seedance 2.5 | ¥ | [ссылка](https://boyesir.com/register?aff=bWK6) |
 | DMXAPI | запасной Seedance 2.0 | ¥ | [ссылка](https://www.dmxapi.cn/register?aff=gksZ) |
-| seed2.io | Seedance 2.0 с референсами | $ | `https://seed2.io` |
-| Vibi | ElevenLabs и MiniMax со своим голосом, распознавание речи | ₫ (кредиты) | `https://vibi.pro` |
+| Vibi | ElevenLabs и MiniMax со своим голосом, распознавание речи | ₫ (кредиты) | [ссылка](https://vibi.pro/?ref=dtjem7) |
 | ElevenLabs | официальный голос лучшего качества | $ | `https://elevenlabs.io` |
 | OpenRouter | только Whisper, эмбеддинги, бесплатные решения «да/нет» | $ | `https://openrouter.ai` |
 
@@ -97,7 +95,7 @@ PROMPT.md                  текст, который человек даёт а
 .env.example               имена переменных для ключей, без значений
 skills/cheap-ai-stack/     сам скилл и справочники
 scripts/check_keys.py      проверка ключей без трат
-scripts/prices.py          живые цены сразу у семи сервисов, без ключей
+scripts/prices.py          живые цены сразу у шести сервисов, без ключей
 scripts/uno_prices.py      живые цены UnoRouter
 scripts/llm.py             запрос к текстовой модели с автоматическим запасным маршрутом
 scripts/routes.json        цепочки «основной → запасной» по ролям

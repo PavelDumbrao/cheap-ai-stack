@@ -28,8 +28,6 @@ SERVICES = [
     ("WUYINKEJI_API_KEY", "Wuyinkeji", RAW, None),
     ("BOYESIR_API_KEY", "Boyesir", BEARER, None),
     ("GRSAI_API_KEY", "Grsai", BEARER, None),
-    ("SEED2_API_KEY", "seed2.io", BEARER, None),
-    ("APIYI_API_KEY", "APIYI", BEARER, None),
     ("KIE_API_KEY", "Kie.ai", BEARER, None),
 ]
 

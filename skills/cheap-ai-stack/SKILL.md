@@ -1,6 +1,6 @@
 ---
 name: cheap-ai-stack
-description: Где взять ИИ-модель или медиа-генерацию дешевле всего и что делать, если сервис не отвечает. Проверенные дешёвые сервисы для текстовых моделей (GPT, Claude, Gemini, GLM, DeepSeek, Grok, Kimi), картинок, видео, говорящих аватаров, озвучки, распознавания речи, эмбеддингов и decisions, с цепочками «основной → запасной». Use when человек просит «выбери модель подешевле», «где взять ключ», «чем сгенерировать картинку или видео», «озвучь», «расшифруй аудио», «сделай эмбеддинги», «сервис не отвечает, чем заменить», «сколько это стоит», или когда агенту самому нужна модель под задачу. Триггеры: дешёвые модели, API-ключ, цены моделей, UnoRouter, Lingsuan, Yiciyuang, PlusVibe, XTOKEN, SCAPI, Wuyinkeji, Vibi, Boyesir, PoloAPI, Grsai, Kie.ai, APIYI, IOOAI, DMXAPI, seed2, OpenRouter, fallback, запасной провайдер.
+description: Где взять ИИ-модель или медиа-генерацию дешевле всего и что делать, если сервис не отвечает. Проверенные дешёвые сервисы для текстовых моделей (GPT, Claude, Gemini, GLM, DeepSeek, Grok, Kimi), картинок, видео, говорящих аватаров, озвучки, распознавания речи, эмбеддингов и decisions, с цепочками «основной → запасной». Use when человек просит «выбери модель подешевле», «где взять ключ», «чем сгенерировать картинку или видео», «озвучь», «расшифруй аудио», «сделай эмбеддинги», «сервис не отвечает, чем заменить», «сколько это стоит», или когда агенту самому нужна модель под задачу. Триггеры: дешёвые модели, API-ключ, цены моделей, UnoRouter, Lingsuan, Yiciyuang, PlusVibe, XTOKEN, SCAPI, Wuyinkeji, Vibi, Boyesir, PoloAPI, Grsai, Kie.ai, IOOAI, DMXAPI, OpenRouter, fallback, запасной провайдер.
 ---
 
 # Дешёвый ИИ-стек
@@ -10,7 +10,7 @@ description: Где взять ИИ-модель или медиа-генера�
 ## Главные правила
 
 1. **Сначала дешёвый рабочий маршрут, потом запасной.** Цепочки ниже читаются слева направо.
-2. **Цена в скилле это ориентир.** Перед работой сверь её: `python3 scripts/prices.py <модель>` показывает живую цену у семи сервисов сразу. Цены остальных и состав каждого сервиса: `references/prices.md`.
+2. **Цена в скилле это ориентир.** Перед работой сверь её: `python3 scripts/prices.py <модель>` показывает живую цену у шести сервисов сразу. Цены остальных и состав каждого сервиса: `references/prices.md`.
 3. **Ключа нет: попроси его у человека.** Назови сайт, что нажать и в какую строку `.env` вставить. Ключ в чат не проси и не печатай. Порядок действий описан в `AGENTS.md`.
 4. **Перед платным запуском назови цену** и дождись согласия. Картинки и видео отправляй один раз, дальше только опрос статуса.
 5. **Перекупщикам не доверяй секреты.** Пароли, ключи, персональные данные через них не отправляй.
@@ -18,7 +18,7 @@ description: Где взять ИИ-модель или медиа-генера�
 
 ## Что брать
 
-Курс для прикидки: 1 ¥ ≈ 12 ₽, 1 $ ≈ 83 ₽ (декабрь 2026). Все цены и состав каждого сервиса: `references/prices.md`. Живая цена любой модели сразу у семи сервисов: `python3 scripts/prices.py <модель>`.
+Курс для прикидки: 1 ¥ ≈ 12 ₽, 1 $ ≈ 83 ₽ (декабрь 2026). Все цены и состав каждого сервиса: `references/prices.md`. Живая цена любой модели сразу у шести сервисов: `python3 scripts/prices.py <модель>`.
 
 ### Текстовые модели
 
@@ -73,7 +73,7 @@ description: Где взять ИИ-модель или медиа-генера�
 | Сцена, честный 1080p | SCAPI `video_omni_flash_1.2` | ¥0,2/с | Kie.ai Omni Flash 1.2 ($0,05/с в 1080p, $0,045/с в 720p) |
 | Сцена без человека, 8 с со звуком | PoloAPI `veo3.1_relaxed` / `veo3.1_fast` | ¥0,055 / ¥0,066 за ролик | Kie.ai Veo 3.1 Lite ($0,15 за ролик 720p) → PlusVibe `veo-3.1` (от 18,86 ₽) |
 | Сцена до 15 с подешевле | Kie.ai Grok Imagine | $0,012/с в 480p, $0,0225/с в 720p | SCAPI `video_grok_imagine` (¥0,1/с) → PoloAPI `grok-video-3` |
-| Seedance 2.0 / 2.5 (несколько фото, видео и звук на вход) | Yiciyuang Seedance 2.5 | ¥0,26–0,29/с в 480p, ¥0,51/с в 720p | IOOAI (¥0,233/с в 480p, по прайсу) → Kie.ai Seedance 2.0 mini ($0,012–0,041/с) → seed2.io (от $0,048/с) → APIYI → DMXAPI |
+| Seedance 2.0 / 2.5 (несколько фото, видео и звук на вход) | Yiciyuang Seedance 2.5 | ¥0,26–0,29/с в 480p, ¥0,51/с в 720p | IOOAI (¥0,233/с в 480p, по прайсу) → Kie.ai Seedance 2.0 mini ($0,012–0,041/с) → Boyesir (¥0,45/с в 480p) → DMXAPI |
 | Kling | SCAPI Kling 4.0 и 4.0 Flash | ¥0,2/с, 720p | Kie.ai Kling 4.0 Flash ($0,085/с) → Kie.ai Kling 3.0 Omni ($0,076/с в 720p) → PlusVibe |
 | Проверить готовое видео моделью | UnoRouter `gemini-4-neon`, нативный протокол Gemini | около $0,013 за 50 с | UnoRouter `gemini-4-argon` |
 
@@ -134,8 +134,7 @@ description: Где взять ИИ-модель или медиа-генера�
 | Boyesir | `BOYESIR_API_KEY` | Wan 3.0 до 30 с |
 | Grsai | `GRSAI_API_KEY` | Wan 3.0, agnes-video, GPT Image, Nano Banana |
 | PoloAPI | `POLOAI_API_KEY` | Veo 3.1, Grok Video, Omni Flash, картинки |
-| APIYI | `APIYI_API_KEY` | запасной шлюз: текст, картинки, Seedance 2.0 |
-| seed2.io, DMXAPI | `SEED2_API_KEY`, `DMXAPI_API_KEY` | Seedance 2.0 |
+| DMXAPI | `DMXAPI_API_KEY` | запасной Seedance 2.0 |
 | IOOAI | `IOOAI_API_KEY` | дешёвый Seedance 2.5 и Wan 3.0 |
 | Kie.ai | `KIE_API_KEY` | большой каталог медиа: картинки, видео, губы, ElevenLabs, Suno |
 
@@ -148,4 +147,4 @@ description: Где взять ИИ-модель или медиа-генера�
 - `references/text.md` — текстовые модели, группы и множители, протоколы.
 - `references/images.md`, `references/video.md`, `references/voice-stt.md`, `references/embeddings-decisions.md` — категории с примерами запросов.
 - `references/payments.md` — что известно про пополнение.
-- `scripts/prices.py` (живые цены по семи сервисам), `scripts/check_keys.py`, `scripts/uno_prices.py`, `scripts/llm.py`, `scripts/routes.json` — в корне репозитория.
+- `scripts/prices.py` (живые цены по шести сервисам), `scripts/check_keys.py`, `scripts/uno_prices.py`, `scripts/llm.py`, `scripts/routes.json` — в корне репозитория.

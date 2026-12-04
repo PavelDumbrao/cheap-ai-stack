@@ -26,13 +26,12 @@ NEWAPI = {
     "polo": ("https://poloai.top/api/pricing", "¥", "https://poloai.top/pricing"),
     "yiciyuang": ("https://newapi.yiciyuang.com/api/pricing", "¥", "https://newapi.yiciyuang.com/pricing"),
     "iooai": ("https://console.iooai.cn/api/pricing", "¥", "https://console.iooai.cn/pricing"),
-    "apiyi": ("https://api.apiyi.com/api/pricing", "$", "https://api.apiyi.com/pricing"),
 }
 UNO = "https://api.unorouter.com/api/pricing/catalog"
 KIE = "https://api.kie.ai/client/v1/model-pricing/page"
 PV_TEXT = "https://plusvibeapi.ru/api/catalog"
 PV_MEDIA = "https://plusvibeapi.ru/api/media-catalog"
-SOURCES = ["uno", "kie", "polo", "yiciyuang", "iooai", "apiyi", "plusvibe"]
+SOURCES = ["uno", "kie", "polo", "yiciyuang", "iooai", "plusvibe"]
 
 
 def get(method, url, body=None):

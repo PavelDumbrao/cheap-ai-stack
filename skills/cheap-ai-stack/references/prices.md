@@ -7,12 +7,12 @@ python3 scripts/prices.py <часть имени модели>          # все
 python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужные сервисы
 ```
 
-Скрипт читает 7 публичных прайсов без ключей: UnoRouter, Kie.ai, PoloAPI, Yiciyuang, IOOAI, APIYI, PlusVibe. Цены Lingsuan, XTOKEN, Grsai, SCAPI, Boyesir, seed2, DMXAPI и Vibi видны только в кабинете или на странице сайта: ниже они записаны с датой.
+Скрипт читает 6 публичных прайсов без ключей: UnoRouter, Kie.ai, PoloAPI, Yiciyuang, IOOAI, PlusVibe. Цены Lingsuan, XTOKEN, Grsai, SCAPI, Boyesir, DMXAPI и Vibi видны только в кабинете или на странице сайта: ниже они записаны с датой.
 
 **Как читать цены.**
 - `$` доллары, `¥` юани, `₽` рубли. У китайских шлюзов «доллар» в кабинете часто означает внутреннюю единицу, равную юаню (так у PoloAPI). Для прикидки: ¥1 ≈ $0,14; курс рубля проверь сам.
 - Текст: «вход / выход» за 1 млн токенов. Медиа: за картинку, секунду, ролик или запуск.
-- «Группа» у шлюзов на движке New API (Yiciyuang, PoloAPI, APIYI, IOOAI, Boyesir, DMXAPI) и у Lingsuan, XTOKEN выбирается при создании ключа в кабинете. Цена = базовая цена модели × множитель группы. Скрипт показывает самую дешёвую группу; часть групп бывает закрыта или нестабильна, поэтому первый запуск делай коротким.
+- «Группа» у шлюзов на движке New API (Yiciyuang, PoloAPI, IOOAI, Boyesir, DMXAPI) и у Lingsuan, XTOKEN выбирается при создании ключа в кабинете. Цена = базовая цена модели × множитель группы. Скрипт показывает самую дешёвую группу; часть групп бывает закрыта или нестабильна, поэтому первый запуск делай коротким.
 - Если цена выглядит слишком низкой (например, ¥0,01 за 1 млн), это акция или ошибка прайса. Проверь коротким запросом и смотри списание в кабинете.
 
 ## Шпаргалка: где дешевле всего (04.12.2026)
@@ -179,27 +179,9 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 | `kling-v3-omni` | от ₽7,99 за секунду | — |
 | `veo-3.1` | от ₽18,86 за ролик | — |
 
-## APIYI — запасной шлюз: текст, картинки, Seedance
-
-- Сайт и кабинет: `https://api.apiyi.com`. Цены в долларах. Реферальной ссылки автора пока нет.
-- Что есть: 277 моделей. Claude, GPT, Gemini, Grok, DeepSeek, GLM, Kimi, Qwen; картинки GPT Image и Nano Banana; видео Seedance 2.0 (по токенам), Wan, MiniMax; эмбеддинги. 16 групп: `ClaudeCodeReverse` 0,5, `CodexReverse` 0,5, `ClaudeCode` 0,95, `ClaudeOfficial` 1,2, `SD2Mini`, `SD2Fast` 0,18, `SeeDance2` 0,18, `Wan` 0,14 и другие.
-- Живые цены: `scripts/prices.py <модель> --only apiyi`.
-
-| Модель | Цена | Группа |
-|---|---|---|
-| `claude-haiku-5-5` | $0,05 / $0,25 | `ClaudeCodeReverse` |
-| `claude-sonnet-5-5` | $1 / $5 | `ClaudeCodeReverse` |
-| `claude-opus-5-5` | $2 / $10 | `ClaudeCodeReverse` |
-| `deepseek-v4-flash-260425` | $0,14 / $0,28 | `CodexResponses` |
-| `glm-5.3-flash` | $0,15 / $0,50 | `CodexResponses` |
-| `gpt-image-2-all`, `gpt-image-2.5-all`, `gpt-image-2.6-all` | $0,025 за картинку | `default` |
-| `nano-banana` | $0,02 за картинку | `default` |
-| Seedance 2.0 mini / fast / full | $4,14 / $6,66 / $8,28 за 1 млн видео-токенов | `SD2Mini` / `SD2Fast` / `SeeDance2` |
-| `text-embedding-3-small` | $0,02 за 1 млн | `default` |
-
 ## PoloAPI — Veo, Grok Video, Omni Flash, картинки
 
-- Сайт и кабинет: `https://poloai.top`. Пополнение: Alipay или WeChat Pay, «доллар» в кабинете = ¥1. Реферальная ссылка: в кабинете, раздел приглашений (у автора пока не снята).
+- Регистрация: `https://poloai.top/sign-up?aff=vdMC`. Пополнение: Alipay или WeChat Pay, «доллар» в кабинете = ¥1.
 - Что есть: 303 модели в 63 группах. Claude, GPT, Gemini, Grok, GLM, Kimi; картинки GPT Image (группа `AIGC（生图/视频/音乐）`), Nano Banana; видео Veo 3.1, Grok Video, Omni Flash, Seedance 2.0; эмбеддинги; Whisper.
 - Живые цены: `scripts/prices.py <модель> --only polo`.
 
@@ -269,7 +251,7 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 
 ## Grsai — Agnes Video, Wan 3.0, картинки
 
-- Кабинет: `https://grsai.ai`, список моделей `https://grsai.ai/models`. Пополнение: Alipay или WeChat Pay. Цена в кредитах: ¥1 = 20 000 кредитов.
+- Кабинет: `https://grsai.ai` (реферальной программы в кабинете нет), список моделей `https://grsai.ai/models`. Пополнение: Alipay или WeChat Pay. Цена в кредитах: ¥1 = 20 000 кредитов.
 - Что есть: 39 моделей. Видео: Wan 3.0, Agnes Video 2.5, MiniMax H3. Картинки: GPT Image 2–2.6, Nano Banana 2, 2.1, Pro. Текст: GPT-6, Gemini 3.x.
 
 | Модель | Цена |
@@ -286,7 +268,7 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 
 ## SCAPI (速创) — говорящий человек, губы, видео. Wuyinkeji — тот же поставщик
 
-- SCAPI: `https://api.scapi.net`, им пользуется автор набора. Wuyinkeji (`https://api.wuyinkeji.com`) это второй вход того же поставщика 速创 с тем же контрактом и похожими ценами: бери его, если SCAPI не отвечает.
+- SCAPI: `https://api.scapi.net`, им пользуется автор набора. Регистрация: `https://api.scapi.net/user/register?cps=FnxNbOaE`. Wuyinkeji (`https://api.wuyinkeji.com`) это второй вход того же поставщика 速创 с тем же контрактом и похожими ценами: бери его, если SCAPI не отвечает.
 - Пополнение: Alipay или WeChat Pay. Баланс только в кабинете.
 - Что есть: видео Google Omni, Omni Flash 1.2, Kling Omni, Kling 4.0, Seedance 2.0 и 2.5, Grok Imagine, Vidu Q3, Wan 2.7; замена губ `video_digital_humans`; картинки Seedream 5 и 5.5, Nano Banana, GPT Image; клон голоса и озвучка.
 
@@ -323,20 +305,9 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 
 - Регистрация: `https://www.dmxapi.cn/register?aff=gksZ`. Цены в юанях, видны только после входа: `https://www.dmxapi.cn/pricing`.
 
-## seed2.io — Seedance 2.0 с референсами
-
-- Сайт: `https://seed2.io`. 10 000 кредитов = $1 (пакет $100 даёт +20%).
-
-| Модель | Цена 720p |
-|---|---|
-| `seedance_2.0_fast`, `Seedance_2.0_mini` | $0,048 за секунду |
-| `seedance_2.0` | $0,097 за секунду |
-| `seedance2.0_fast_vision` 480p / 720p | $0,048 / $0,099 за секунду |
-| `seedance2.0_vision` 480p / 720p / 1080p | $0,074 / $0,123 / $0,246 за секунду |
-
 ## Vibi — ElevenLabs и MiniMax со своим голосом
 
-- Сайт: `https://vibi.pro`, прайс `https://vibi.pro/pricing`. Оплата пакетами кредитов во вьетнамских донгах: 300 тыс. кредитов 399 000 ₫, 1 млн 899 000 ₫, 7 млн 6 999 000 ₫. При курсе около 26 000 ₫ за доллар 1000 кредитов стоят примерно $0,035–0,05; курс проверь.
+- Регистрация: `https://vibi.pro/?ref=dtjem7`, прайс `https://vibi.pro/pricing`. Оплата пакетами кредитов во вьетнамских донгах: 300 тыс. кредитов 399 000 ₫, 1 млн 899 000 ₫, 7 млн 6 999 000 ₫. При курсе около 26 000 ₫ за доллар 1000 кредитов стоят примерно $0,035–0,05; курс проверь.
 - Что есть: озвучка ElevenLabs (`eleven_v4`, `eleven_multilingual_v2`) и MiniMax (`speech-2.8-hd`, свой клон голоса), смена голоса, дубляж, распознавание речи `scribe_v2`.
 
 | Действие | Цена |
