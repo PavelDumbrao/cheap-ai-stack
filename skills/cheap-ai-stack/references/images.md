@@ -4,16 +4,18 @@
 
 | Задача | Сервис и модель | Цена | Проверено |
 |---|---|---|---|
-| Самая дешёвая картинка | Wuyinkeji `image_nanoBanana2Lite` | ¥0,08 за штуку (≈1 ₽), 1024×1024 за ~16 с | 09.07.2026 |
+| Самая дешёвая картинка | Kie.ai `z-image` | $0,004 | цена 04.12.2026 |
+| Дешёвая картинка, запасной | SCAPI или Wuyinkeji `image_nanoBanana2Lite` | ¥0,08 за штуку (≈1 ₽), 1024×1024 за ~16 с | 09.07.2026 |
+| Seedream 5 Flash и 5.5 | Kie.ai | $0,016; $0,018 за 1K и $0,0315 за 2K | цена 04.12.2026 |
 | Дешёвый Flux | UnoRouter `flux.2-klein-4b`, `flux.2-klein-9b` | $0,003 и $0,0085 | цена 04.12.2026 |
-| Nano Banana 2.1: реалистичные люди, правки по фото, русский текст | UnoRouter `gemini-nano-banana-2.1` | $0,024 | цена 04.12.2026 |
-| То же, запасной | Grsai `nano-banana-2.1`; PlusVibe `nano-banana-2:white` | цена в кабинете; 1,89 / 2,51 / 3,14 ₽ за 1K / 2K / 4K | 04.12.2026 |
-| Nano Banana Pro | PlusVibe `nano-banana-pro:white` | 4,06 / 4,06 / 5,42 ₽ за 1K / 2K / 4K | 04.12.2026 |
-| GPT Image: плакаты, надписи | UnoRouter `gpt-image-2.5` | $0,037 | цена 04.12.2026 |
-| То же, запасной | PlusVibe `gpt-image-2:yellow`; Wuyinkeji GPT-Image-2; Grsai `gpt-image-2.6` | от 0,73 ₽; ¥0,1; цена в кабинете | 04.12.2026 |
+| Nano Banana 2.1: реалистичные люди, правки по фото, русский текст | Kie.ai Nano Banana 2.1 1K; UnoRouter `gemini-nano-banana-2.1` | $0,02; $0,024 | цена 04.12.2026 |
+| То же, запасной | Yiciyuang `nano-banana-2.1`; Grsai `nano-banana-2.1`; PlusVibe `nano-banana-2:white` | ¥0,055; ¥0,06; 1,89 / 2,51 / 3,14 ₽ за 1K / 2K / 4K | 04.12.2026 |
+| Nano Banana Pro | Grsai `nano-banana-pro`; Kie.ai; PlusVibe `nano-banana-pro:white` | ¥0,09; $0,09 за 1–2K и $0,12 за 4K; 4,06 / 4,06 / 5,42 ₽ | 04.12.2026 |
+| GPT Image: плакаты, надписи | UnoRouter `gpt-image-2.5-flare`, `gpt-image-2` | $0,018, $0,021 | цена 04.12.2026 |
+| То же, запасной | Yiciyuang `gpt-image-2` (группа `ChatGPT2API 新号池`); Grsai `gpt-image-2.6`; Kie.ai; APIYI `gpt-image-2-all`; PlusVibe | ¥0,03; ¥0,03; $0,03 за 1K, $0,08 за 4K; $0,025; от 1,15 ₽ | 04.12.2026 |
 | Seedream, Recraft, Flux 3 | PlusVibe `seedream-5-5:pixel`, `recraft-v4-1:flow`, `flux-3-klein:pixel` | 2,44 ₽; 0,95 ₽; от 1,09 ₽ | 04.12.2026 |
 | Бесплатные черновики | UnoRouter `agnes-image-2.5-flash:free` | 0 | есть в каталоге, качество проверяй сам |
-| Midjourney, Flux Kontext, апскейл, удаление фона | Kie.ai | в кредитах | — |
+| Midjourney, Flux 2, Kling Image, апскейл, удаление фона | Kie.ai | Flux 2 Pro $0,025 за 1K; остальное `scripts/prices.py <модель> --only kie` | 04.12.2026 |
 
 ## Порядок запасных
 

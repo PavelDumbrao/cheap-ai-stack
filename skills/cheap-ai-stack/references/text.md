@@ -12,27 +12,43 @@
 
 ## Цены UnoRouter, 04.12.2026
 
-Из публичного каталога, самая дешёвая группа на момент снимка. Доллары за 1 млн токенов.
+Из публичного каталога, самая дешёвая группа на момент снимка (вечер 04.12). Доллары за 1 млн токенов. Цена живёт минуты: Sonnet 5.5 в тот же день стоил и $0,12 / $0,60.
 
 | Модель | Вход | Выход |
 |---|---|---|
-| `glm-5.3-flash` | 0,0001–0,02 (два снимка за час) | 0,0003–0,05 |
 | `deepseek-v4-flash` | 0,009 | 0,018 |
 | `gpt-6-luna` | 0,015 | 0,075 |
+| `glm-5.3-flash` | 0,017 | 0,052 |
 | `claude-haiku-5-5` | 0,025 | 0,125 |
-| `gpt-6.2-sol` | 0,04 | 0,20 |
+| `gpt-6.2-sol` | 0,046 | 0,23 |
+| `glm-5.3` | 0,063 | 0,20 |
 | `grok-4.7` | 0,10 | 0,30 |
-| `claude-sonnet-5-5` | 0,12 | 0,60 |
 | `gpt-6.2-astra` | 0,17 | 0,84 |
 | `gemini-3.8-flash` | 0,21 | 1,05 |
 | `kimi-k3.1-pro` | 0,21 | 1,07 |
-| `claude-opus-5.5` | 0,24 | 1,20 |
-| `glm-5.3`, `glm-5.4` | 0,36 | 1,13 |
+| `glm-5.4` | 0,36 | 1,13 |
+| `claude-sonnet-5-5` | 0,45 | 2,24 |
 | `gemini-4-neon` | 0,47 | 2,36 |
 | `gemini-4-argon` | 0,48 | 2,40 |
-| `claude-fable-5.2` | 0,48 | 2,40 |
+| `claude-opus-5.5` | 0,89 | 4,47 |
+| `claude-fable-5.2` | 2,40 | 12,00 |
 
 Свежие числа: `python3 scripts/uno_prices.py glm-5.3 claude-opus-5.5` или `python3 scripts/uno_prices.py --cheapest 20`.
+
+## Где дешевле Claude и GPT (04.12.2026)
+
+Китайские шлюзы с группами дают Claude дешевле UnoRouter. Цена = официальная × множитель группы; группа выбирается при создании ключа. Сравнить живьём: `python3 scripts/prices.py claude-sonnet-5-5`.
+
+| Модель | Yiciyuang, ¥ | XTOKEN, $ | UnoRouter, $ | APIYI, $ | PoloAPI, ¥ |
+|---|---|---|---|---|---|
+| `claude-haiku-5-5` | 0,11 / 0,55 | 0,018 / 0,09 (19.11) | 0,025 / 0,125 | 0,05 / 0,25 | 0,10 / 0,50 |
+| `claude-sonnet-5-5` | 0,40 / 2,00 | 0,36 / 1,80 (19.11) | 0,45 / 2,24 | 1 / 5 | 2 / 10 |
+| `claude-opus-5-5` | 0,76 / 3,80 | 0,72 / 3,60 (19.11) | 0,89 / 4,47 | 2 / 10 | 4 / 20 |
+| `claude-fable-5-2` | 8,80 / 44 | 1,44 / 7,20 | 2,40 / 12 | 4 / 20 | 14,40 / 72 |
+| `gpt-6.2-sol` | 0,36 / 1,80 | 0,12 / 0,60 | 0,046 / 0,23 | 1 / 5 | 1,60 / 8 |
+| `gpt-6.2-astra` | 1,44 / 7,20 | 0,48 / 2,40 | 0,17 / 0,84 | 4 / 20 | 6,40 / 32 |
+
+Группы и множители Lingsuan и XTOKEN, цены остальных моделей: `prices.md`.
 
 ## Цепочки по ролям
 
@@ -47,7 +63,7 @@
 | `claude-fast` | UnoRouter `claude-haiku-5-5` | Lingsuan `claude-haiku-5-5` | XTOKEN `claude-haiku-5-5` |
 | `claude` | UnoRouter `claude-sonnet-5-5` | Lingsuan `claude-sonnet-5-5` | Yiciyuang `claude-opus-5-5` |
 | `smart` | UnoRouter `claude-opus-5.5` | Yiciyuang `claude-opus-5-5` | Lingsuan `claude-opus-5-5` |
-| `gpt` | UnoRouter `gpt-6.2-sol` | XTOKEN `gpt-6.1-sol` | PlusVibe `gpt-6-luna:purple` |
+| `gpt` | UnoRouter `gpt-6.2-sol` | XTOKEN `gpt-6.2-sol` | PlusVibe `gpt-6-luna:purple` |
 | `vision` | UnoRouter `gemini-4-neon` | UnoRouter `gemini-4-argon` | UnoRouter `kimi-k3.1-pro` |
 
 Имена моделей у сервисов немного различаются (`claude-opus-5.5` на UnoRouter и `claude-opus-5-5` у остальных). Точное имя смотри в `GET /v1/models` нужного ключа.

@@ -19,7 +19,7 @@
     "claude-fast": [["uno", "claude-haiku-5-5"], ["lingsuan", "claude-haiku-5-5"], ["xtoken", "claude-haiku-5-5"]],
     "claude": [["uno", "claude-sonnet-5-5"], ["lingsuan", "claude-sonnet-5-5"], ["yiciyuang", "claude-opus-5-5"]],
     "smart": [["uno", "claude-opus-5.5"], ["yiciyuang", "claude-opus-5-5"], ["lingsuan", "claude-opus-5-5"]],
-    "gpt": [["uno", "gpt-6.2-sol"], ["xtoken", "gpt-6.1-sol"], ["plusvibe", "gpt-6-luna:purple"]],
+    "gpt": [["uno", "gpt-6.2-sol"], ["xtoken", "gpt-6.2-sol"], ["plusvibe", "gpt-6-luna:purple"]],
     "vision": [["uno", "gemini-4-neon"], ["uno", "gemini-4-argon"], ["uno", "kimi-k3.1-pro"]]
   }
 }

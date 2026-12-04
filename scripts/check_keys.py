@@ -31,7 +31,6 @@ SERVICES = [
     ("SEED2_API_KEY", "seed2.io", BEARER, None),
     ("APIYI_API_KEY", "APIYI", BEARER, None),
     ("KIE_API_KEY", "Kie.ai", BEARER, None),
-    ("WAVESPEED_API_KEY", "WaveSpeed", BEARER, None),
 ]
 
 

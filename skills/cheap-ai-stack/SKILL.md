@@ -1,6 +1,6 @@
 ---
 name: cheap-ai-stack
-description: Где взять ИИ-модель или медиа-генерацию дешевле всего и что делать, если сервис не отвечает. Проверенные дешёвые сервисы для текстовых моделей (GPT, Claude, Gemini, GLM, DeepSeek, Grok, Kimi), картинок, видео, говорящих аватаров, озвучки, распознавания речи, эмбеддингов и decisions, с цепочками «основной → запасной». Use when человек просит «выбери модель подешевле», «где взять ключ», «чем сгенерировать картинку или видео», «озвучь», «расшифруй аудио», «сделай эмбеддинги», «сервис не отвечает, чем заменить», «сколько это стоит», или когда агенту самому нужна модель под задачу. Триггеры: дешёвые модели, API-ключ, UnoRouter, Lingsuan, Yiciyuang, PlusVibe, XTOKEN, SCAPI, Wuyinkeji, Vibi, Boyesir, PoloAPI, Grsai, OpenRouter, fallback, запасной провайдер.
+description: Где взять ИИ-модель или медиа-генерацию дешевле всего и что делать, если сервис не отвечает. Проверенные дешёвые сервисы для текстовых моделей (GPT, Claude, Gemini, GLM, DeepSeek, Grok, Kimi), картинок, видео, говорящих аватаров, озвучки, распознавания речи, эмбеддингов и decisions, с цепочками «основной → запасной». Use when человек просит «выбери модель подешевле», «где взять ключ», «чем сгенерировать картинку или видео», «озвучь», «расшифруй аудио», «сделай эмбеддинги», «сервис не отвечает, чем заменить», «сколько это стоит», или когда агенту самому нужна модель под задачу. Триггеры: дешёвые модели, API-ключ, цены моделей, UnoRouter, Lingsuan, Yiciyuang, PlusVibe, XTOKEN, SCAPI, Wuyinkeji, Vibi, Boyesir, PoloAPI, Grsai, Kie.ai, APIYI, IOOAI, DMXAPI, seed2, OpenRouter, fallback, запасной провайдер.
 ---
 
 # Дешёвый ИИ-стек
@@ -10,7 +10,7 @@ description: Где взять ИИ-модель или медиа-генера�
 ## Главные правила
 
 1. **Сначала дешёвый рабочий маршрут, потом запасной.** Цепочки ниже читаются слева направо.
-2. **Цена в скилле это ориентир.** Перед работой сверь её: `scripts/uno_prices.py <модель>` для UnoRouter, публичный прайс или кабинет для остальных. Адреса прайсов в `references/services.md`.
+2. **Цена в скилле это ориентир.** Перед работой сверь её: `python3 scripts/prices.py <модель>` показывает живую цену у семи сервисов сразу. Цены остальных и состав каждого сервиса: `references/prices.md`.
 3. **Ключа нет: попроси его у человека.** Назови сайт, что нажать и в какую строку `.env` вставить. Ключ в чат не проси и не печатай. Порядок действий описан в `AGENTS.md`.
 4. **Перед платным запуском назови цену** и дождись согласия. Картинки и видео отправляй один раз, дальше только опрос статуса.
 5. **Перекупщикам не доверяй секреты.** Пароли, ключи, персональные данные через них не отправляй.
@@ -18,28 +18,30 @@ description: Где взять ИИ-модель или медиа-генера�
 
 ## Что брать
 
-Курс для прикидки: 1 ¥ ≈ 12 ₽, 1 $ ≈ 83 ₽ (декабрь 2026).
+Курс для прикидки: 1 ¥ ≈ 12 ₽, 1 $ ≈ 83 ₽ (декабрь 2026). Все цены и состав каждого сервиса: `references/prices.md`. Живая цена любой модели сразу у семи сервисов: `python3 scripts/prices.py <модель>`.
 
 ### Текстовые модели
 
-Основной сервис **UnoRouter**: один ключ, почти три сотни моделей, цена самой дешёвой группы подставляется сама. Цены на 04.12.2026, доллары за 1 млн токенов, вход / выход:
+Основной сервис **UnoRouter**: один ключ, почти три сотни моделей, цена самой дешёвой группы подставляется сама. Для Claude дешевле китайские шлюзы с группами (Yiciyuang, XTOKEN), но там нужен отдельный ключ под группу. Цены на 04.12.2026, за 1 млн токенов, вход / выход:
 
-| Задача | Модель | UnoRouter | Запасной маршрут |
+| Задача | Модель | Дешевле всего | Запасной маршрут |
 |---|---|---|---|
-| Массовые простые запросы | `glm-5.3-flash`, `deepseek-v4-flash` | 0,0001–0,02 / 0,0003–0,05 (скачет в течение часа) и 0,009 / 0,018 | PlusVibe `glm-5.3-flash:free`, `deepseek-v4-flash-0731:free` (бесплатно) |
-| Рабочая лошадка агента | `glm-5.3` | 0,36 / 1,13 | UnoRouter `grok-4.7` → PlusVibe `minimax/minimax-m3.1-flash:cxb` |
-| Быстро и дёшево, уровень GPT | `gpt-6-luna`, `gpt-6.2-sol` | 0,015 / 0,075 и 0,04 / 0,20 | XTOKEN `gpt-6.1-sol` → PlusVibe `gpt-6-luna:purple` |
-| Исследования, длинные агенты | `grok-4.7` | 0,10 / 0,30 | UnoRouter `glm-5.3` |
-| Claude для агента с инструментами | `claude-haiku-5-5` | 0,025 / 0,125 | Lingsuan (нативный Claude API) → XTOKEN → PlusVibe `claude-haiku-5.5:sub5max` |
-| Ежедневный Claude | `claude-sonnet-5-5` | 0,12 / 0,60 | Lingsuan → Yiciyuang |
-| Самые сложные задачи | `claude-opus-5.5`, `claude-fable-5.2`, `gpt-6.2-astra` | 0,24 / 1,20; 0,48 / 2,40; 0,17 / 0,84 | Yiciyuang (Opus 5.5 за ¥0,80 / ¥4,00) → Lingsuan → XTOKEN |
-| Картинки и видео на вход, визуальные задачи | `gemini-4-neon`, `kimi-k3.1-pro` | 0,47 / 2,36 и 0,21 / 1,07 | UnoRouter `gemini-4-argon` → PlusVibe `gemini-4-hydrogen:gemini-pool` |
-| Совсем бесплатно | модели с `:free` | 0, лимит 1 запрос в минуту на модель | PlusVibe: 30 млн токенов в день на аккаунт |
+| Массовые простые запросы | `deepseek-v4-flash`, `glm-5.3-flash` | UnoRouter $0,009 / $0,018 и $0,017 / $0,052 | PlusVibe `deepseek-v4-flash-0731:free`, `glm-5.3-flash:free` (бесплатно) → XTOKEN $0,05 / $0,20 |
+| Рабочая лошадка агента | `glm-5.3` | UnoRouter $0,063 / $0,20 | UnoRouter `grok-4.7` → XTOKEN `glm-5.3` $0,40 / $1,40 |
+| Быстро и дёшево, уровень GPT | `gpt-6.2-sol` | UnoRouter $0,046 / $0,23 | XTOKEN $0,12 / $0,60 → Yiciyuang ¥0,36 / ¥1,80 |
+| Исследования, длинные агенты | `grok-4.7` | UnoRouter $0,10 / $0,30 | UnoRouter `glm-5.3` |
+| Claude для агента с инструментами | `claude-haiku-5-5` | XTOKEN $0,018 / $0,09; UnoRouter $0,025 / $0,125 | Lingsuan (нативный Claude API) → PlusVibe `claude-haiku-5.5:sub5max` |
+| Ежедневный Claude | `claude-sonnet-5-5` | Yiciyuang ¥0,40 / ¥2,00 (группа `Claude特价渠道`) | XTOKEN $0,36 / $1,80 → UnoRouter $0,45 / $2,24 → Lingsuan |
+| Самые сложные задачи | `claude-opus-5-5` | Yiciyuang ¥0,76 / ¥3,80 (группа `对话特价渠道A`) | XTOKEN $0,72 / $3,60 → UnoRouter $0,89 / $4,47 |
+| То же, новейшие модели | `claude-fable-5-2`, `gpt-6.2-astra` | XTOKEN $1,44 / $7,20 (группа Claude-Kiro); UnoRouter $0,17 / $0,84 | UnoRouter `claude-fable-5.2` $2,40 / $12 → Yiciyuang `gpt-6.2-astra` ¥1,44 / ¥7,20 |
+| Картинки и видео на вход, визуальные задачи | `gemini-4-neon`, `kimi-k3.1-pro` | UnoRouter $0,47 / $2,36 и $0,21 / $1,07 | XTOKEN `gemini-4-neon` $0,75 / $3,75 → UnoRouter `gemini-4-argon` |
+| Совсем бесплатно | модели с `:free` | UnoRouter: 149 моделей, лимит 1 запрос в минуту на модель | PlusVibe: 30 млн токенов в день на аккаунт |
 
 Что важно знать:
 
-- У UnoRouter цена самой дешёвой группы живёт минуты. `glm-5.3-flash` за день может подорожать в несколько раз. Если нужен потолок цены, сверяйся скриптом перед серией запросов.
+- У UnoRouter цена самой дешёвой группы живёт минуты: Sonnet 5.5 за один день 04.12 подорожал с $0,12 / $0,60 до $0,45 / $2,24. Перед серией запросов сверяйся скриптом.
 - Самая дешёвая группа иногда вырезает инструменты или строгий JSON. Тогда группу задают заголовком `X-Group` (см. карточку UnoRouter).
+- У Yiciyuang, XTOKEN и Lingsuan группа выбирается при создании ключа. Под Claude и под GPT удобно держать разные ключи. Новую группу проверяй правилом 6.
 - Для агентов, которым нужен родной протокол Claude (`/v1/messages`), надёжнее Lingsuan и Yiciyuang: там он поддержан напрямую.
 - PlusVibe подходит тем, кто платит рублями. Всегда указывай вариант после двоеточия (`модель:вариант`) или потолок цены `max_price`: без этого сервис может выбрать дорогой маршрут.
 - OpenRouter для текстовых моделей не берём: там официальные цены без скидки.
@@ -50,11 +52,12 @@ description: Где взять ИИ-модель или медиа-генера�
 
 | Задача | Маршрут | Цена | Запасной |
 |---|---|---|---|
-| Быстрая дешёвая картинка | Wuyinkeji `image_nanoBanana2Lite` | ¥0,08 (≈1 ₽) | UnoRouter `flux.2-klein-9b` ($0,0085) |
-| Качественная картинка, правки по фото, русский текст | UnoRouter `gemini-nano-banana-2.1` | $0,024 | PlusVibe `nano-banana-2:white` (1,89 ₽ за 1K) → Grsai `nano-banana-2.1` |
-| Плакаты и текст на картинке | UnoRouter `gpt-image-2.5` | $0,037 | PlusVibe `gpt-image-2:yellow` (от 0,73 ₽) → Wuyinkeji GPT-Image-2 (¥0,1) |
+| Самая дешёвая картинка | Kie.ai `z-image` | $0,004 | UnoRouter `flux.2-klein-9b` ($0,0085) → SCAPI `image_nanoBanana2Lite` (¥0,08) |
+| Качественная картинка, правки по фото, русский текст | Kie.ai Nano Banana 2.1 1K | $0,02 | UnoRouter `gemini-nano-banana-2.1` ($0,024) → Yiciyuang `nano-banana-2.1` (¥0,055) → Grsai (¥0,06) |
+| Плакаты и текст на картинке | UnoRouter `gpt-image-2.5-flare`, `gpt-image-2` | $0,018–0,021 | Yiciyuang `gpt-image-2` (¥0,03) → Grsai (¥0,03) → Kie.ai ($0,03 за 1K, $0,08 за 4K) → PlusVibe (от 1,15 ₽) |
+| Реалистичное фото, 2K–3K | Kie.ai Seedream 5.5 | $0,018 за 1K, $0,0315 за 2K | SCAPI Seedream 5.5 (¥0,15) |
 | Бесплатно для черновиков | UnoRouter `agnes-image-2.5-flash:free` | 0 | — |
-| Всё остальное (Midjourney, Flux Kontext, Seedream, апскейл) | Kie.ai | в кредитах, см. кабинет | PlusVibe |
+| Всё остальное (Midjourney, Flux 2, Kling Image, апскейл) | Kie.ai | Flux 2 Pro $0,025, остальное по прайсу | PlusVibe |
 
 Подробно: `references/images.md`.
 
@@ -62,14 +65,16 @@ description: Где взять ИИ-модель или медиа-генера�
 
 | Задача | Маршрут | Цена | Запасной |
 |---|---|---|---|
-| Говорящий человек по фото, русская речь из текста, 10 с | Yiciyuang `omni-fast-no-water` | ¥0,75 (≈9 ₽) за 10 с, 720p | Wuyinkeji `video_google_omni` (¥0,1/с) → SCAPI `video_google_omni` (¥1 за 10 с) |
+| Говорящий человек по фото, русская речь из текста, 10 с | Yiciyuang `omni-fast-no-water` | ¥0,75 (≈9 ₽) за 10 с, 720p | SCAPI `video_google_omni` (¥0,1/с, ¥1 за 10 с) → Wuyinkeji (тот же поставщик) |
 | То же, длиннее 10 с | Yiciyuang `omni-extend-20s` цепочкой | ¥0,75 за каждые +10 с (минута ≈ 45 ₽) | Yiciyuang `MAGI-2` (30 с за ¥4,5) |
-| Рекламный говорящий ролик до 30 с, 1080p, свой тембр | Boyesir Wan 3.0 | ¥6 (≈72 ₽) за ролик | Yiciyuang `MAGI-2` → Grsai `agnes-video-2.5` (≈¥2 за 12 с, до 2K) |
-| Замена губ в готовом видео под свой голос | SCAPI `video_digital_humans` | ¥0,02/с (10 с ≈ 2,5 ₽) | WaveSpeed InfiniTalk ($0,03–0,06/с) |
-| Сцена без человека, 8 с со звуком | PoloAPI `veo3.1_relaxed` / `veo3.1_fast` | $0,055 / $0,066 за ролик | PlusVibe `veo-3.1:flow` (25 ₽ за 4 с) → Kie.ai |
-| Сцена до 15 с подешевле | PoloAPI `grok-video-3` | ≈¥0,5 за запрос | Wuyinkeji `video_grok_imagine` (¥0,1/с) → PlusVibe `grok-imagine-video:pixel` |
-| Seedance 2.0 / 2.5 (несколько фото, видео и звук на вход) | Yiciyuang `seedance-2.5-…-720p` (¥0,51/с) | 5 с ≈ 31 ₽ | seed2.io (от $0,048/с) → APIYI (от $0,042/с, 480p) → DMXAPI |
-| Kling, Vidu и другие модели | PlusVibe `vidu-q2:prime` (12 ₽ за 5 с 1080p), `kling-v2.6:prime` (20 ₽ за 5 с) | — | Wuyinkeji / SCAPI Kling Omni (¥1/с) → Kie.ai |
+| Рекламный говорящий ролик до 30 с, 1080p, свой тембр | Boyesir `clmm-wan-3-0-1080p-30s` | ¥6 (≈72 ₽) за ролик | Yiciyuang `MAGI-2` → Grsai `agnes-video-2.5` (¥0,17/с в 1080p) |
+| Замена губ в готовом видео под свой голос | SCAPI `video_digital_humans` | ¥0,02/с (10 с ≈ 2,5 ₽) | Kie.ai InfiniteTalk ($0,015/с в 480p, $0,06/с в 720p) |
+| Сцена без человека, Wan 3.0 | Kie.ai Wan 3.0 | $0,04/с в 480p, $0,08/с в 720p, $0,16/с в 1080p | Grsai `wan-3.0` (¥0,27/с в 720p) → IOOAI → Boyesir |
+| Сцена, честный 1080p | SCAPI `video_omni_flash_1.2` | ¥0,2/с | Kie.ai Omni Flash 1.2 ($0,05/с в 1080p, $0,045/с в 720p) |
+| Сцена без человека, 8 с со звуком | PoloAPI `veo3.1_relaxed` / `veo3.1_fast` | ¥0,055 / ¥0,066 за ролик | Kie.ai Veo 3.1 Lite ($0,15 за ролик 720p) → PlusVibe `veo-3.1` (от 18,86 ₽) |
+| Сцена до 15 с подешевле | Kie.ai Grok Imagine | $0,012/с в 480p, $0,0225/с в 720p | SCAPI `video_grok_imagine` (¥0,1/с) → PoloAPI `grok-video-3` |
+| Seedance 2.0 / 2.5 (несколько фото, видео и звук на вход) | Yiciyuang Seedance 2.5 | ¥0,26–0,29/с в 480p, ¥0,51/с в 720p | IOOAI (¥0,233/с в 480p, по прайсу) → Kie.ai Seedance 2.0 mini ($0,012–0,041/с) → seed2.io (от $0,048/с) → APIYI → DMXAPI |
+| Kling | SCAPI Kling 4.0 и 4.0 Flash | ¥0,2/с, 720p | Kie.ai Kling 4.0 Flash ($0,085/с) → Kie.ai Kling 3.0 Omni ($0,076/с в 720p) → PlusVibe |
 | Проверить готовое видео моделью | UnoRouter `gemini-4-neon`, нативный протокол Gemini | около $0,013 за 50 с | UnoRouter `gemini-4-argon` |
 
 Подробно, с параметрами и граблями: `references/video.md`.
@@ -78,10 +83,12 @@ description: Где взять ИИ-модель или медиа-генера�
 
 | Задача | Маршрут | Цена | Запасной |
 |---|---|---|---|
-| Распознавание речи с таймкодами слов | Vibi `scribe_v2`, язык указывать явно | ≈15 кредитов за минуту, час ≈ 3 ₽ | OpenRouter `openai/whisper-large-v3-turbo` → PlusVibe `whisper-large-v3-turbo` (0,02 ₽/мин) |
-| Озвучка текста голосами ElevenLabs | Vibi `eleven_v4`, `eleven_multilingual_v2` | 1 кредит за символ, примерно в 5 раз дешевле официального | официальный ElevenLabs |
-| Свой клонированный голос в лучшем качестве, словари произношения | официальный ElevenLabs | по тарифу ElevenLabs | Vibi (без словарей и тегов) |
+| Распознавание речи с таймкодами слов | Vibi `scribe_v2`, язык указывать явно | ≈15 кредитов за минуту, час ≈ 3 ₽ | OpenRouter `openai/whisper-large-v3-turbo` → UnoRouter `whisper-large-v3-turbo:free` → PlusVibe `whisper-large-v3-turbo` (0,02 ₽/мин) |
+| Озвучка голосами ElevenLabs из библиотеки | Kie.ai ElevenLabs `v4 turbo` | $0,028 за 1000 знаков | Vibi `eleven_v4` (1 кредит за символ, ≈$0,035–0,05 за 1000) → официальный ElevenLabs |
+| Озвучка своим клонированным голосом | Vibi (ElevenLabs или MiniMax `speech-2.8-hd`) | 1 кредит за символ | официальный ElevenLabs |
+| Свой голос в лучшем качестве, словари произношения | официальный ElevenLabs | по тарифу ElevenLabs | Vibi (без словарей и тегов) |
 | Смена голоса в записи | Vibi `eleven_multilingual_sts_v2` | ≈1000 кредитов за минуту | официальный ElevenLabs |
+| Музыка | Kie.ai Suno | $0,06 за трек | — |
 
 Подробно: `references/voice-stt.md`.
 
@@ -89,10 +96,10 @@ description: Где взять ИИ-модель или медиа-генера�
 
 | Задача | Маршрут | Цена | Запасной |
 |---|---|---|---|
-| Эмбеддинги для поиска по документам | UnoRouter `text-embedding-3-large` | $0,036 за 1 млн | та же модель на OpenRouter ($0,13) |
+| Эмбеддинги для поиска по документам | UnoRouter `text-embedding-3-large` | $0,036 за 1 млн | та же модель на OpenRouter ($0,13) или PoloAPI (¥0,104) |
 | Многоязычные эмбеддинги подешевле | OpenRouter `qwen/qwen3-embedding-8b`, `baai/bge-m3` | $0,01 за 1 млн | PlusVibe `qwen3-embedding-8b` (5 ₽ за 1 млн) |
 | Текст и картинки в одном пространстве | UnoRouter `gemini-embedding-2` | $0,18 за 1 млн | OpenRouter `google/gemini-embedding-2` ($0,20) |
-| Бесплатно для проб | UnoRouter `text-embedding-3-small:free`, `jina-embeddings-v3:free` | 0, лимит 1 запрос в минуту | OpenRouter `nvidia/nemotron-3.5-embed-1b:free` |
+| Бесплатно для проб | UnoRouter `gemini-embedding-2:free`, `text-embedding-3-small:free`, `jina-embeddings-v5-omni-*:free` | 0, лимит 1 запрос в минуту | OpenRouter `nvidia/nemotron-3.5-embed-1b:free` |
 | Решение «да/нет», выбор варианта, оценка по шкале, проверка факта по интернету | OpenRouter `parallel/decisions-fast` | бесплатно, ответ за ~0,7 с | PlusVibe `/v1/decisions` |
 
 **Эмбеддинги нельзя переключать на другую модель внутри одной базы.** Запасной маршрут это та же модель у другого сервиса. Сменил модель: пересчитай всю базу.
@@ -122,22 +129,23 @@ description: Где взять ИИ-модель или медиа-генера�
 | OpenRouter | `OPENROUTER_API_KEY` | Whisper, эмбеддинги, decisions |
 | Vibi | `VIBI_API_KEY` | озвучка, распознавание речи |
 | ElevenLabs | `ELEVENLABS_API_KEY` | свой голос в лучшем качестве |
-| SCAPI | `SCAPI_KEY` | замена губ, Omni, Kling |
-| Wuyinkeji | `WUYINKEJI_API_KEY` | дешёвые картинки и видео |
+| SCAPI | `SCAPI_KEY` | основной вход 速创: замена губ, Omni, Kling, Seedance |
+| Wuyinkeji | `WUYINKEJI_API_KEY` | второй вход того же поставщика 速创, если SCAPI не отвечает |
 | Boyesir | `BOYESIR_API_KEY` | Wan 3.0 до 30 с |
-| Grsai | `GRSAI_API_KEY` | agnes-video, Nano Banana |
-| PoloAPI | `POLOAI_API_KEY` | Veo 3.1, Grok Video |
-| seed2.io, APIYI, DMXAPI | `SEED2_API_KEY`, `APIYI_API_KEY`, `DMXAPI_API_KEY` | Seedance 2.0 |
-| IOOAI | `IOOAI_API_KEY` | запасной шлюз для видео |
-| Kie.ai | `KIE_API_KEY` | универсальный запасной для медиа |
-| WaveSpeed | `WAVESPEED_API_KEY` | запасная замена губ |
+| Grsai | `GRSAI_API_KEY` | Wan 3.0, agnes-video, GPT Image, Nano Banana |
+| PoloAPI | `POLOAI_API_KEY` | Veo 3.1, Grok Video, Omni Flash, картинки |
+| APIYI | `APIYI_API_KEY` | запасной шлюз: текст, картинки, Seedance 2.0 |
+| seed2.io, DMXAPI | `SEED2_API_KEY`, `DMXAPI_API_KEY` | Seedance 2.0 |
+| IOOAI | `IOOAI_API_KEY` | дешёвый Seedance 2.5 и Wan 3.0 |
+| Kie.ai | `KIE_API_KEY` | большой каталог медиа: картинки, видео, губы, ElevenLabs, Suno |
 
 Если нужной переменной в `.env` нет или она пустая, не ищи обход. Скажи человеку: «Для этой задачи нужен ключ сервиса X. Зарегистрируйтесь на (адрес), создайте ключ и вставьте его в `.env` в строку `ИМЯ=`. Напишите, когда будет готово». Потом запусти `scripts/check_keys.py`.
 
 ## Справочники
 
-- `references/services.md` — карточка каждого сервиса: сайт, адрес API, авторизация, бесплатная проверка ключа, публичный прайс, особенности.
+- `references/prices.md` — что есть у каждого сервиса и сколько стоит, шпаргалка «где дешевле всего».
+- `references/services.md` — карточка каждого сервиса: сайт, регистрация, адрес API, авторизация, бесплатная проверка ключа, публичный прайс, особенности.
 - `references/text.md` — текстовые модели, группы и множители, протоколы.
 - `references/images.md`, `references/video.md`, `references/voice-stt.md`, `references/embeddings-decisions.md` — категории с примерами запросов.
 - `references/payments.md` — что известно про пополнение.
-- `scripts/check_keys.py`, `scripts/uno_prices.py`, `scripts/llm.py`, `scripts/routes.json` — в корне репозитория.
+- `scripts/prices.py` (живые цены по семи сервисам), `scripts/check_keys.py`, `scripts/uno_prices.py`, `scripts/llm.py`, `scripts/routes.json` — в корне репозитория.
