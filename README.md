@@ -52,7 +52,7 @@ python3 scripts/prices.py seedance
 | PlusVibe | оплата рублями, бесплатные модели, картинки, видео, распознавание речи | ₽ | [ссылка](https://plusvibeapi.ru/?ref=68E5PL9X) |
 | PoloAPI | Veo 3.1, Grok Video, Omni Flash, картинки, текст | ¥ | [ссылка](https://poloai.top/sign-up?aff=vdMC) |
 | IOOAI | дешёвый Seedance 2.5 и Wan 3.0 | ¥ | [ссылка](https://console.iooai.cn/register?aff=7rGC) |
-| Kie.ai | самый большой каталог медиа: видео, губы, картинки, ElevenLabs, Suno | $ | `https://kie.ai` |
+| Kie.ai | самый большой каталог медиа: видео, губы, картинки, ElevenLabs, Suno | $ | [ссылка](https://kie.ai?ref=c651f5b69e58de314c0b14ed2a999c36) |
 | Grsai | Wan 3.0, Agnes Video, GPT Image, Nano Banana | ¥ | `https://grsai.ai` |
 | SCAPI (вход 2: Wuyinkeji) | губы под свой голос, говорящий человек по фото, Omni, Kling, Seedance | ¥ | [ссылка](https://api.scapi.net/user/register?cps=FnxNbOaE) |
 | Boyesir | длинное видео до 30 с: Wan 3.0, Seedance 2.5 | ¥ | [ссылка](https://boyesir.com/register?aff=bWK6) |

@@ -214,7 +214,7 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 
 ## Kie.ai — самый большой каталог, понятные цены в долларах
 
-- Сайт: `https://kie.ai`, прайс `https://kie.ai/pricing`. 1 кредит = $0,005. Партнёрская программа есть, но по заявке.
+- Сайт: `https://kie.ai`, прайс `https://kie.ai/pricing`. 1 кредит = $0,005. Регистрация: `https://kie.ai?ref=c651f5b69e58de314c0b14ed2a999c36`.
 - Что есть: 710 позиций прайса. Видео: Seedance 2.0 mini и 2.5, Kling 3.0 и 4.0, Veo 3.1, Wan 2.2–3.0, Hailuo 2.3, Grok Imagine, HappyHorse, Omni Flash 1.1 и 1.2, LTX 2.5. Аватары и губы: Kling AI Avatar, InfiniteTalk, OmniHuman, Volcengine. Картинки: Nano Banana, GPT Image 2–2.6, Seedream 5 и 5.5, Flux 2, z-image, Kling Image, MiniMax H3, Midjourney. Голос: ElevenLabs, Gemini TTS, Seed Audio. Музыка Suno. Текст: Claude, GPT, Gemini, Grok, DeepSeek, Kimi.
 - Живые цены: `scripts/prices.py <модель> --only kie` (публичный прайс, без ключа).
 

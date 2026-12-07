@@ -172,6 +172,7 @@ SCAPI и Wuyinkeji это один поставщик 速创 с одинаков
 ### Kie.ai — самый большой каталог медиа
 
 - Сайт: `https://kie.ai`. API: `https://api.kie.ai`. Документация: `https://docs.kie.ai`.
+- Регистрация: `https://kie.ai?ref=c651f5b69e58de314c0b14ed2a999c36` (реферальная ссылка автора набора).
 - Ключ: `Authorization: Bearer <ключ>`. Переменная `KIE_API_KEY`.
 - Цены без ключа: `POST https://api.kie.ai/client/v1/model-pricing/page` с телом `{"pageNum":1,"pageSize":100}` (710 позиций, доллары; 1 кредит = $0,005). Скрипт: `scripts/prices.py <модель> --only kie`.
 - Что есть: видео Seedance 2.0 mini и 2.5, Kling 3.0 и 4.0, Veo 3.1, Wan 3.0, Hailuo, Grok Imagine, Omni Flash 1.2; губы и аватары InfiniteTalk ($0,015/с в 480p, $0,06/с в 720p), Kling AI Avatar, OmniHuman; картинки Nano Banana, GPT Image, Seedream, Flux 2, z-image ($0,004), Midjourney; ElevenLabs ($0,028 за 1000 знаков), Suno ($0,06 за трек); текст Claude, GPT, Gemini.
