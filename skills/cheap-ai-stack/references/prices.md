@@ -23,14 +23,15 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 | Бесплатно для проб | UnoRouter модели `:free` (149 штук) | 0, 1 запрос в минуту | PlusVibe `:free` |
 | Claude Haiku 5.5 | XTOKEN | $0,018 / $0,09 (сверка 19.11) | UnoRouter $0,025 / $0,125 |
 | Claude Sonnet 5.5 | Yiciyuang, группа `Claude特价渠道` | ¥0,40 / ¥2,00 | XTOKEN $0,36 / $1,80; UnoRouter $0,45 / $2,24 |
-| Claude Opus 5.5 | Yiciyuang, группа `对话特价渠道A` | ¥0,76 / ¥3,80 | XTOKEN $0,72 / $3,60; UnoRouter $0,89 / $4,47 |
+| Claude Opus 5.5 *(проверено 11.12)* | Yiciyuang, группа `Claude特价渠道` (`0,20×`) | ¥0,80 / ¥4,00 (`$0,120 / $0,600`) | Lingsuan `cc-aws` $0,468 / $2,340 (с `system`); Lingsuan `cc-max-企业级` $1,128 / $5,640 |
 | Claude Fable 5.2 | XTOKEN, группа `Claude-Kiro` | $1,44 / $7,20 | UnoRouter $2,40 / $12; Yiciyuang ¥8,80 / ¥44 |
-| GPT-6.2 Sol | UnoRouter | $0,046 / $0,23 | Yiciyuang ¥0,36 / ¥1,80; XTOKEN $0,12 / $0,60 |
-| GPT-6.2 Astra | UnoRouter | $0,17 / $0,84 | Yiciyuang ¥1,44 / ¥7,20; XTOKEN $0,48 / $2,40 |
+| GPT-6.2 Sol *(проверено 11.12)* | UnoRouter `CX-cent-2` (`0,0336×`) | $0,067 / $0,336 | Lingsuan `gpt-保不降智` $0,150 / $0,750; DMXAPI $1,50 / $7,50 |
+| GPT-6.2 Astra *(проверено 11.12)* | Yiciyuang, группа `GPT特价渠道` (`0,18×`) | ¥1,44 / ¥7,20 (`$0,216 / $1,080`) | UnoRouter `gpt-pro-cent` $0,448 / $2,240 (с `X-Group`); DMXAPI $5,96 / $29,78 |
 | Gemini 4 Neon | UnoRouter | $0,47 / $2,36 | XTOKEN $0,75 / $3,75; Yiciyuang ¥2,40 / ¥12 |
 | Gemini 3.8 Flash | XTOKEN | $0,19 / $0,94 | UnoRouter $0,21 / $1,05; Kie.ai $0,225 / $1,125 |
 | GLM-5.3 | UnoRouter | $0,063 / $0,20 | XTOKEN $0,40 / $1,40 |
-| Kimi K3.1 Pro | UnoRouter | $0,21 / $1,07 | Kie.ai $1,60 вход |
+| MiniMax-M4 *(проверено 11.12)* | Lingsuan `国模-openai协议` (`0,30×`) | ¥1,50 / ¥6,00 (`$0,225 / $0,900`) | UnoRouter $0,78 / $3,03 |
+| Kimi K3.1 Pro *(проверено 11.12)* | UnoRouter `a7-supplier-id-579-7427` (`0,06×`) | $0,120 / $0,600 | без `reasoning_effort`, retry на `429` |
 | Картинка GPT Image 2 / 2.5 | Yiciyuang `gpt-image-2` | ¥0,03 | UnoRouter $0,018–0,028; Grsai ¥0,03; Kie.ai $0,025–0,03 |
 | Картинка Nano Banana 2.1 | Kie.ai 1K | $0,02 | UnoRouter $0,024; Yiciyuang ¥0,055; Grsai ¥0,06 |
 | Картинка Seedream 5.5 | Kie.ai 1K | $0,018 | SCAPI ¥0,15 |
@@ -73,6 +74,7 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 | `claude-fable-5.2` | 2,40 / 12,00 |
 
 Картинки: `gpt-image-2.5-flare` $0,018, `gpt-image-2` $0,021, `gemini-nano-banana-2.1` $0,024, `flux.2-klein-9b` $0,0085. Эмбеддинги: `text-embedding-3-large` $0,036 за 1 млн, бесплатные `gemini-embedding-2:free`, `jina-embeddings-v5-omni-*:free`. Распознавание речи: `whisper-large-v3-turbo:free`.
+- **Аудит подлинности 11.12.2026:** брать строго через `X-Group` / пиненный ключ (без этого `auto` уводит до `$40/1M`). Проверены и работают честно: `CX-cent-2-gpt-6.2-sol` ($0,067/$0,336, `99,8%`), `gpt-pro-cent-gpt-6.2-astra` ($0,448/$2,240, `100%`), `CC-duck-claude-opus-5.5` ($1,92/$9,60, `99,9%`), `a7-supplier-id-579-7427-kimi-k3.1-pro` ($0,12/$0,60, `85,6%`, без `reasoning_effort`). Дешёвые CN-группы для `astra`/`sol`, `claude-gg` и `glm-5.4` (`1128-5311`) — отбракованы (подмена / `503`).
 
 ## Yiciyuang (创艺坊) — самый дешёвый Claude, видео
 
@@ -100,7 +102,11 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 | `Wan3.0` | ¥0,35 за запуск | `default` |
 | `veo3.1_fast` | ¥0,10 за запуск | `default` |
 
-## XTOKEN — дешёвый Claude Fable и Haiku
+- **Аудит подлинности 11.12.2026:** `GPT特价渠道` (`0,18×`, `¥1,44/¥7,20`) — подтверждённый `gpt-6.2-astra` (`99,8%`, чистый `in=9`); `Claude特价渠道` (`0,20×`, `¥0,80/¥4,00`) — подтверждённый `claude-opus-5-5` (`100%`, при `adaptive` теги `<thinking>` утекают в текст). Группы `对话特价渠道E` (`opus-5.5`), `满血渠道P`, `纯血渠道H` на 11.12 не работают (`403`/`502`), `对话特价渠道B` подмешивает Kiro-обёртку.
+
+## XTOKEN — осторожно с подменами (сверка 11.12.2026)
+
+- **Важно (11.12.2026):** `Claude-Kiro 0,18×` под именем `claude-opus-5-5` отдаёт китайский **`openpangu-2.0`** (`opus-5.5 = 0%`). `ChatGPT 超低特惠 0,06×` часто даёт `502` и провалил арифметику в `gpt-6.2-sol`. Для Opus и GPT надёжнее Yiciyuang / UnoRouter / Lingsuan.
 
 - Регистрация: `https://www.xtokenmirror.com/register?aff=ZG5QGBUS7EBB`. Цены в долларах, способы пополнения: `payments.md`.
 - Что есть: Claude, GPT, Gemini, Grok, DeepSeek, GLM, Kimi, картинки `gpt-image-2`. Список моделей с ценами в кабинете: раздел «Модели» (`/model-plaza`).
@@ -153,7 +159,7 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 | gemini-ultra | 1 | — |
 | gemini-官key | 3 | — |
 
-Пример: Claude Sonnet 5.5 (официально $2 / $10) в группе `cc-特惠` = 1 / 5 кредитов за 1 млн. GPT-пулы добавляют свой скрытый системный текст (около 18 тысяч токенов на запрос): на коротких запросах GPT выгоднее на UnoRouter.
+Пример: `MiniMax-M4` в группе `国模-openai协议` (`0,30×`) стоит ¥1,50 / ¥6,00 за 1 млн (`$0,225 / $0,900`, `100%` по `aimodeltester`), а проверенные каналы Claude Opus 5.5 — `cc-aws` (`0,78×`, `100%`, нужен явный `system`) и `cc-max-企业级` (`1,88×`, `99,9%`, самый чистый; `cc-max-满血` сторонний API не пускает `403`, `cc-特惠` отдаёт `opus-4.8`/`mimo`). **Внимание по GPT (11.12.2026):** все 6 проверенных GPT-групп (`0,158×`..`1,00×`) отдают `gpt-6-luna` или **`gpt-6.2-sol`** вместо `gpt-6.2-astra`, а `0,20×`/`0,288×`/`0,40×` ещё и добавляют 4–5K Codex-токенов; чистый рабочий `gpt-6.2-sol` — группа `gpt-保不降智` (`0,50×`, `$0,150/$0,750`).
 
 ## PlusVibe — оплата рублями, бесплатные модели
 
@@ -301,9 +307,10 @@ python3 scripts/prices.py seedance --only kie,yiciyuang  # только нужн
 | `clmm-seedance-2-5-1080p-nv-30s` (живые лица) | ¥9,80 за ролик 4–30 с |
 | `seedance2.0-fast-hh-720p` | ¥3,35 за ролик |
 
-## DMXAPI — запасной Seedance 2.0
+## DMXAPI — нативные резервы (дорого, проверено 11.12.2026)
 
 - Регистрация: `https://www.dmxapi.cn/register?aff=gksZ`. Цены в юанях, видны только после входа: `https://www.dmxapi.cn/pricing`.
+- По проверке 11.12.2026 все три модели нативные и настоящие (`99,8–100%`), но в разы дороже Yiciyuang/UnoRouter: `gpt-6.2-astra` ≈ ¥39,71 / ¥198,56 (`$5,96 / $29,78`), `claude-opus-5-5` ≈ ¥20 / ¥100 (`$3,00 / $15,00`), `gpt-6.2-sol` ≈ ¥10 / ¥50 (`$1,50 / $7,50`).
 
 ## Vibi — ElevenLabs и MiniMax со своим голосом
 
